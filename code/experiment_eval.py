@@ -97,7 +97,6 @@ shutil.copy2(joint/'training_report.json',weights/'joint_training.json')
 Open **results/all_scores.csv** for the eight methods on four benchmarks at both precisions. The percentages use the same held-out item IDs within each benchmark.
 
 | Location | What to open it for |
-|---|---|
 | results/paired_comparisons.csv | Question-level gains, losses and paired 95% bootstrap intervals |
 | results/new/ | Generated answers, scores and Twin routing probabilities by benchmark and precision |
 | results/previous/ | Original six-method scores, outputs and measured resource costs |
