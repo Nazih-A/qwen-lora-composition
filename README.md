@@ -14,6 +14,8 @@ On GSM-Hard in FP16, Twin solved 116 of 250 problems, equal weighting solved 114
 - [Paired comparisons](results/paired_comparisons.csv) contain the 112 archived contrasts involving KnOTS–TIES or Twin, with gains, losses and 95% bootstrap intervals. The equal-weight versus CAT contrast can be calculated from the item scores.
 - [Baseline GSM-Hard costs](results/gsm_hard_baseline_costs.csv) give generation time and peak allocated GPU memory for the first six configurations. [Extension costs](results/new_resource_costs.csv) give generation-plus-scoring time, tokens and memory for KnOTS–TIES and Twin. These files reproduce Table 4. Compare elapsed times within each timing protocol.
 
+The [pass timing log](results/evaluation_times.csv) covers all 64 benchmark passes and labels the timer used for each. Sum seconds by timing scope to recover the evaluation budget in Appendix C. The [paired MathQA-Python statuses](results/mathqa_base_status.csv) show which FP16 failures became passes under NF4. The [FP16 router outputs](results/router_probabilities.csv) give Twin’s math probability for each question on the two composition benchmarks.
+
 ## Experiments
 
 - [Pilot notebooks](notebooks/pilots/) cover specialist training, adapter evaluation, and composition.
