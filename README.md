@@ -8,6 +8,12 @@ How well can two specialist LoRA adapters combine math and coding skills on the 
 
 On GSM-Hard in FP16, Twin solved 116 of 250 problems, equal weighting solved 114, and CAT solved 91. The base model solved 121. These comparisons use one specialist training seed.
 
+### Checking Tables 2–4
+
+- [Item scores](results/item_scores.csv) give one binary outcome per question, precision and method. Group by benchmark, method and precision to recover Table 2. Pair the outcomes by question ID to reproduce the gains and losses in Table 3.
+- [Paired comparisons](results/paired_comparisons.csv) contain the 112 archived contrasts involving KnOTS–TIES or Twin, with gains, losses and 95% bootstrap intervals. The equal-weight versus CAT contrast can be calculated from the item scores.
+- [Baseline GSM-Hard costs](results/gsm_hard_baseline_costs.csv) give generation time and peak allocated GPU memory for the first six configurations. [Extension costs](results/new_resource_costs.csv) give generation-plus-scoring time, tokens and memory for KnOTS–TIES and Twin. These files reproduce Table 4. Compare elapsed times within each timing protocol.
+
 ## Experiments
 
 - [Pilot notebooks](notebooks/pilots/) cover specialist training, adapter evaluation, and composition.
@@ -16,7 +22,7 @@ On GSM-Hard in FP16, Twin solved 116 of 250 problems, equal weighting solved 114
 
 ## Reproducing the extension on Kaggle
 
-The [original Kaggle run (version 2)](https://www.kaggle.com/code/akoumnazih/advanced-llm-knots-twin-and-project-archive?scriptVersionId=373261368) used a GPU, internet access, and the saved outputs from the pilot and baseline runs. The aggregate scores are available directly in the CSV above.
+The [original Kaggle run (version 2)](https://www.kaggle.com/code/akoumnazih/advanced-llm-knots-twin-and-project-archive?scriptVersionId=373261368) used a GPU, internet access, and the saved outputs from the pilot and baseline runs. The result CSVs can be analyzed locally without the trained weights. The GPU run used Python 3.13 and CUDA 13.0. Install the recorded Python dependencies with `python -m pip install -r requirements.txt` from the repository root. The Linux code scorers also use `libseccomp.so.2`.
 
 To run the extension from this repository:
 
